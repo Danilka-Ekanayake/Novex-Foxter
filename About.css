@@ -679,12 +679,21 @@
   letter-spacing: 0.13em;
 }
 
+.about-page .about-person h2,
 .about-page .about-person h3 {
-  margin: 9px 0 6px;
+  margin: 10px 0 7px;
   color: #eceae2;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.35;
+}
+
+.about-page .about-person h6 {
+  margin: 0 0 8px;
+  color: var(--about-gold);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .about-page .about-person p {
@@ -831,7 +840,7 @@
 .about-page .person-dialog-role {
   margin: 0;
   color: #a9aaa2;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .about-page .person-dialog-intro {
@@ -1191,8 +1200,13 @@
     margin-bottom: 18px;
   }
 
+  .about-page .about-person h2,
   .about-page .about-person h3 {
-    font-size: 16px;
+    font-size: 18px;
+  }
+
+  .about-page .about-person h6 {
+    font-size: 12px;
   }
 
   .about-page .about-person p {
