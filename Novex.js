@@ -119,3 +119,49 @@ if (backToTop) {
     });
   });
 }
+
+const personDialog = document.getElementById("person-dialog");
+
+if (personDialog) {
+  const dialogName = document.getElementById("person-dialog-name");
+  const dialogRole = document.getElementById("person-dialog-role");
+  const dialogIntro = document.getElementById("person-dialog-intro");
+  const dialogClose = personDialog.querySelector(".person-dialog-close");
+
+  if (!dialogName || !dialogRole || !dialogIntro || !dialogClose) {
+    console.error("Team profile dialog is missing required elements.");
+  } else if (typeof personDialog.showModal !== "function") {
+    console.error("This browser does not support the team profile dialog.");
+  } else {
+    document.querySelectorAll(".person-open").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".about-person");
+        const name = card && card.querySelector("h3");
+        const role = card && card.querySelector("h3 + p");
+        const intro = card && card.querySelector(".person-intro");
+
+        if (!card || !name || !role || !intro) {
+          console.error("Unable to open team profile: required profile details are missing.");
+          return;
+        }
+
+        dialogName.textContent = name.textContent.trim();
+        dialogRole.textContent = role.textContent.trim();
+        dialogIntro.textContent = intro.textContent.trim();
+        personDialog.showModal();
+      });
+    });
+
+    dialogClose.addEventListener("click", () => personDialog.close());
+    personDialog.addEventListener("cancel", () => personDialog.close());
+    personDialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        personDialog.close();
+      }
+    });
+    personDialog.addEventListener("click", (event) => {
+      if (event.target === personDialog) personDialog.close();
+    });
+  }
+}

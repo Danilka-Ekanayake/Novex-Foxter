@@ -549,13 +549,33 @@
 
 .about-page .about-team-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-page .team-group-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
   gap: 12px;
+  margin: 18px 0 2px;
+  color: #eceae2;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.about-page .team-group-heading span {
+  color: #8d8f85;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.13em;
 }
 
 .about-page .about-person {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 19px 16px 20px;
+  padding: 17px 16px 18px;
   border: 1px solid rgba(255, 255, 255, 0.09);
   background: rgba(16, 17, 15, 0.43);
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
@@ -583,6 +603,15 @@
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
+}
+
+.about-page .person-avatar-initials {
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.08em;
 }
 
 .about-page .person-photo-note {
@@ -616,6 +645,34 @@
   background: radial-gradient(circle at 35% 28%, #755b70, #352b37 72%);
 }
 
+.about-page .avatar-lilac {
+  background: radial-gradient(circle at 35% 28%, #756a8c, #302a3b 72%);
+}
+
+.about-page .avatar-teal {
+  background: radial-gradient(circle at 35% 28%, #4f7975, #263735 72%);
+}
+
+.about-page .avatar-copper {
+  background: radial-gradient(circle at 35% 28%, #9a6b4c, #3c2d25 72%);
+}
+
+.about-page .avatar-slate {
+  background: radial-gradient(circle at 35% 28%, #65717e, #2d333b 72%);
+}
+
+.about-page .avatar-rose {
+  background: radial-gradient(circle at 35% 28%, #8b5e64, #382a2e 72%);
+}
+
+.about-page .avatar-sage {
+  background: radial-gradient(circle at 35% 28%, #718066, #30362c 72%);
+}
+
+.about-page .avatar-sky {
+  background: radial-gradient(circle at 35% 28%, #5d7788, #29343c 72%);
+}
+
 .about-page .person-role {
   color: var(--about-gold);
   font-size: 8px;
@@ -635,6 +692,159 @@
   color: #999b92;
   font-size: 10px;
   line-height: 1.6;
+}
+
+.about-page .about-person .person-intro {
+  min-height: 3.2em;
+  margin-top: 12px;
+  color: #b6b7af;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.about-page .person-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid rgba(215, 185, 104, 0.25);
+  background: transparent;
+  color: #d7b968;
+  font: inherit;
+  font-size: 9px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.about-page .person-open:hover,
+.about-page .person-open:focus-visible {
+  border-color: rgba(215, 185, 104, 0.7);
+  background: rgba(215, 185, 104, 0.08);
+  color: #f2e7c4;
+}
+
+.about-page .person-open:focus-visible {
+  outline: 2px solid var(--about-gold);
+  outline-offset: 3px;
+}
+
+.about-page .person-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.about-page .person-resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #92948b;
+  font-size: 8px;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.about-page .person-resource-link i {
+  color: var(--about-gold);
+  font-size: 10px;
+}
+
+.about-page .person-resource-link:hover,
+.about-page .person-resource-link:focus-visible {
+  border-color: rgba(215, 185, 104, 0.65);
+  background: rgba(215, 185, 104, 0.08);
+  color: #eceae2;
+}
+
+.about-page .person-resource-link:focus-visible {
+  outline: 2px solid var(--about-gold);
+  outline-offset: 3px;
+}
+
+.about-page .person-dialog {
+  position: relative;
+  width: min(580px, calc(100% - 32px));
+  max-height: min(80vh, 640px);
+  margin: auto;
+  padding: clamp(30px, 6vw, 48px);
+  overflow: auto;
+  border: 1px solid rgba(215, 185, 104, 0.45);
+  background: #1b1e19;
+  color: #eceae2;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.about-page .person-dialog::backdrop {
+  background: rgba(7, 9, 7, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.about-page .person-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #d7d8d0;
+  cursor: pointer;
+}
+
+.about-page .person-dialog-close:hover,
+.about-page .person-dialog-close:focus-visible {
+  border-color: var(--about-gold);
+  color: var(--about-gold);
+}
+
+.about-page .person-dialog-close:focus-visible {
+  outline: 2px solid var(--about-gold);
+  outline-offset: 3px;
+}
+
+.about-page .person-dialog-kicker,
+.about-page .person-dialog-intro > span {
+  color: var(--about-gold);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.about-page .person-dialog h2 {
+  max-width: calc(100% - 36px);
+  margin: 18px 0 8px;
+  color: #f0eee6;
+  font-size: clamp(27px, 5vw, 38px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.about-page .person-dialog-role {
+  margin: 0;
+  color: #a9aaa2;
+  font-size: 12px;
+}
+
+.about-page .person-dialog-intro {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-page .person-dialog-intro p {
+  margin: 12px 0 0;
+  color: #c4c5bd;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 .about-page .about-cta {
@@ -956,6 +1166,10 @@
     gap: 9px;
   }
 
+  .about-page .team-group-heading {
+    margin-top: 11px;
+  }
+
   .about-page .about-person {
     padding: 15px 12px;
   }
@@ -970,6 +1184,24 @@
 
   .about-page .about-person p {
     font-size: 9px;
+  }
+
+  .about-page .about-person .person-intro {
+    font-size: 9px;
+  }
+
+  .about-page .person-links {
+    gap: 5px;
+  }
+
+  .about-page .person-dialog {
+    width: calc(100% - 24px);
+    padding: 30px 22px;
+  }
+
+  .about-page .person-resource-link {
+    padding: 7px 6px;
+    font-size: 7px;
   }
 
   .about-page .about-cta {
