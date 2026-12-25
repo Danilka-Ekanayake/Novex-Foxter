@@ -137,7 +137,7 @@ if (personDialog) {
       button.addEventListener("click", () => {
         const card = button.closest(".about-person");
         const name = card && card.querySelector("h3");
-        const role = card && card.querySelector("h3 + p");
+        const role = card && card.querySelector("h6");
         const intro = card && card.querySelector(".person-intro");
 
         if (!card || !name || !role || !intro) {
